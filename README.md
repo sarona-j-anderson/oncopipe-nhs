@@ -78,3 +78,18 @@ bash run_pipeline.sh
 ## Acknowledgements
 
 Data from the Genome in a Bottle Consortium (NIST), Ensembl and NCBI ClinVar. Scripts were drafted with AI assistance; every step was run, checked and documented by me.
+
+## Hard filtering experiment
+
+GATK's recommended hard filters (QD, QUAL, FS, SOR, MQ, MQRankSum, ReadPosRankSum) were applied with bcftools and accuracy re-measured with vcfeval.
+
+| | Unfiltered | Hard-filtered |
+|---|---|---|
+| False positives | 870 | 544 |
+| False negatives | 640 | 1,276 |
+| Precision | 0.9895 | 0.9934 |
+| Recall | 0.9923 | 0.9846 |
+| F1 | 0.9909 | 0.9889 |
+| Ts/Tv | 1.88 | 1.99 |
+
+Filtering removed 326 false positives but also 636 true variants: precision rose, recall fell, and F1 dropped slightly. For diagnostic use, where a missed variant matters most, thresholds should be tuned against a truth set (or a model-based filter used) rather than applied generically.

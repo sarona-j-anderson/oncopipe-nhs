@@ -1,0 +1,18 @@
+# Large data and intermediate files stay out of Git
+data/
+tmp/
+logs/
+results/*
+# Keep the small summary files
+!results/flagstat.txt
+!results/dup_metrics.txt
+!results/bcftools_stats_all.txt
+!results/bcftools_stats_confident.txt
+!results/vcfeval/
+!results/vcfeval_snps/
+!results/vcfeval_indels/
+results/vcfeval*/*
+!results/vcfeval*/summary.txt
+!results/qc/
+results/qc/*
+!results/qc/*.html
